@@ -79,6 +79,33 @@ These insert scripts into the HTML at the edge, which the strict policy blocks
 After deploying, open kakarla.in with DevTools → Console and check for
 "Refused to …" messages; none are expected.
 
+## Cloudflare bot challenge
+
+On 2026-12-23 the live-site check, run from GitHub's servers, received a
+Cloudflare challenge page (HTTP 403, `cf-mitigated: challenge`) instead of
+`/`, `/sitemap.xml`, `/manifest.webmanifest` and unknown URLs, while
+`/robots.txt`, `/llms.txt`, `/humans.txt` and `/.well-known/security.txt`
+were served normally. This comes from **Bot Fight Mode** or a WAF rule with a
+Challenge action (Security → Bots / Security → WAF).
+
+Cloudflare lets its verified bots through (Googlebot, Bingbot and similar), so
+search indexing is not blocked by this. Anything Cloudflare does not verify
+gets the challenge instead of the page: SEO audit tools, some link-preview
+fetchers, uptime monitors, and the AI agents that `robots.txt` and `llms.txt`
+invite. If you want those to reach the site, turn off Bot Fight Mode or narrow
+the challenge rule (for example, skip it for `/sitemap.xml`). With the
+challenge in place, the live-site check reports the challenged URLs as a
+warning and cannot read the site's own response headers.
+
+## Checking the live site
+
+`.github/workflows/live-site.yml` runs `scripts/check-live-site.js` against
+https://kakarla.in after every deploy of `master`, weekly, and on demand
+(Actions → Live site check → Run workflow). It fails if the page, discovery
+files, CSP `<meta>`, `security.txt` or 404 page are not served correctly, and
+lists each header from the table above in the run summary, warning about any
+that are missing.
+
 ## Not adopted
 
 - `require-trusted-types-for 'script'`: Google Tag Manager is not compatible

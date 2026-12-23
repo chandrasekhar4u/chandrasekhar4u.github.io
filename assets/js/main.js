@@ -485,22 +485,22 @@
     }
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', function() {
-      initThemeToggle();
-      initBackToTop();
-      updateCopyrightYear();
-      initPrintButton();
-      initScrollSpy();
-      initMobileAccordion();
-    }, { once: true });
-  } else {
+  function init() {
     initThemeToggle();
     initBackToTop();
     updateCopyrightYear();
     initPrintButton();
     initScrollSpy();
     initMobileAccordion();
+    // main.js is inserted by an inline loader (strict CSP), so it can run after
+    // DOMContentLoaded. Mark when the controls are wired up (used by tests).
+    document.documentElement.setAttribute('data-js-ready', '');
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init, { once: true });
+  } else {
+    init();
   }
 })();
 

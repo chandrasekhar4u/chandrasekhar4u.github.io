@@ -6,6 +6,7 @@ include:
 
 # Keep dev/test tooling out of the published site (it is not part of the CV).
 exclude:
+  - scripts
   - node_modules
   - tests
   - package.json

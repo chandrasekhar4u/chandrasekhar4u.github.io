@@ -1,5 +1,6 @@
 # Security contact for kakarla.in (RFC 9116)
 Contact: https://github.com/chandrasekhar4u/chandrasekhar4u.github.io/security/advisories/new
+Contact: https://www.linkedin.com/in/chandrasekhar4u
 Expires: 2027-06-30T00:00:00.000Z
 Preferred-Languages: en
 Canonical: https://kakarla.in/.well-known/security.txt
