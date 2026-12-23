@@ -12,9 +12,9 @@ test.describe('Theme Toggle Functionality', () => {
     // Navigate to the website
     await page.goto('http://localhost:8000');
     
-    // Wait for theme toggle to be ready
+    // Wait until main.js has wired up the controls (it sets data-js-ready).
     await page.waitForSelector('#theme-toggle', { state: 'visible' });
-    await page.waitForTimeout(200); // Allow for initialization
+    await page.waitForSelector('html[data-js-ready]', { state: 'attached' });
   });
 
   test('should have theme toggle elements present', async ({ page }) => {
@@ -193,7 +193,7 @@ test.describe('Theme Toggle Functionality', () => {
 
     await page.goto('http://localhost:8000');
     await page.waitForSelector('#theme-toggle', { state: 'visible' });
-    await page.waitForTimeout(200);
+    await page.waitForSelector('html[data-js-ready]', { state: 'attached' });
 
     const themeToggle = page.locator('#theme-toggle');
     
@@ -279,7 +279,7 @@ test.describe('Theme Toggle Functionality', () => {
     
     await page.goto('http://localhost:8000');
     await page.waitForSelector('#theme-toggle', { state: 'visible' });
-    await page.waitForTimeout(200);
+    await page.waitForSelector('html[data-js-ready]', { state: 'attached' });
 
     // Should default to dark theme based on system preference
     const themeWithDarkPreference = await page.getAttribute('html', 'data-theme');
@@ -310,7 +310,7 @@ test.describe('Theme Toggle Edge Cases', () => {
     
     await page.goto('http://localhost:8000');
     await page.waitForSelector('#theme-toggle', { state: 'visible' });
-    await page.waitForTimeout(500); // Wait for initialization
+    await page.waitForSelector('html[data-js-ready]', { state: 'attached' });
 
     const themeToggle = page.locator('#theme-toggle');
     
@@ -330,6 +330,7 @@ test.describe('Theme Toggle Edge Cases', () => {
     // For now, we verify the basic functionality still works
     await page.goto('http://localhost:8000');
     await page.waitForSelector('#theme-toggle', { state: 'visible' });
+    await page.waitForSelector('html[data-js-ready]', { state: 'attached' });
     
     const themeToggle = page.locator('#theme-toggle');
     const initialTheme = await page.getAttribute('html', 'data-theme');

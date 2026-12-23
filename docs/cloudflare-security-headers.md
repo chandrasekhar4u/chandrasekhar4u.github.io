@@ -79,6 +79,15 @@ These insert scripts into the HTML at the edge, which the strict policy blocks
 After deploying, open kakarla.in with DevTools → Console and check for
 "Refused to …" messages; none are expected.
 
+## Checking the live site
+
+`.github/workflows/live-site.yml` runs `scripts/check-live-site.js` against
+https://kakarla.in after every deploy of `master`, weekly, and on demand
+(Actions → Live site check → Run workflow). It fails if the page, discovery
+files, CSP `<meta>`, `security.txt` or 404 page are not served correctly, and
+lists each header from the table above in the run summary, warning about any
+that are missing.
+
 ## Not adopted
 
 - `require-trusted-types-for 'script'`: Google Tag Manager is not compatible

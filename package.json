@@ -8,7 +8,7 @@
     "lint": "npm run lint:html && npm run lint:css && npm run lint:js",
     "lint:html": "htmlhint index.html 404.html",
     "lint:css": "stylelint \"assets/css/**/*.css\"",
-    "lint:js": "eslint assets/js/main.js \"tests/**/*.js\" sw.js",
+    "lint:js": "eslint assets/js/main.js \"tests/**/*.js\" sw.js scripts/*.js",
     "format:check": "prettier --check \"package*.json\" \"tests/package.json\" \".github/workflows/**/*.yml\" \".stylelintrc.json\" \"lighthouserc.json\" \"lighthouserc-desktop.json\"",
     "linkcheck": "linkinator . --recurse --markdown --timeout 15000 --retry-errors --retry-errors-count 2 --skip \"(node_modules|vendor|kakarla\\\\.in|cdn\\\\.jsdelivr\\\\.net|cdnjs\\\\.cloudflare\\\\.com|fonts\\\\.googleapis\\\\.com|fonts\\\\.gstatic\\\\.com|googletagmanager\\\\.com|linkedin\\\\.com|stackoverflow\\\\.com|wellsfargo\\\\.com|smartdcc\\\\.co\\\\.uk|support\\\\.bell\\\\.ca|bordgaisenergy\\\\.ie|twitter\\\\.com|x\\\\.com|facebook\\\\.com|github\\\\.com)\"",
     "test:ui": "npm --prefix tests test",
@@ -18,16 +18,19 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@lhci/cli": "^0.15.1",
-    "eslint": "^10.11.0",
-    "globals": "^17.12.0",
-    "htmlhint": "^1.7.1",
-    "linkinator": "^6.1.4",
-    "prettier": "^3.9.9",
-    "stylelint": "^17.15.0",
-    "stylelint-config-standard": "^40.0.0"
+    "@lhci/cli": "^0.18.0",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
+    "htmlhint": "^1.9.2",
+    "linkinator": "^8.1.0",
+    "prettier": "^3.10.3",
+    "stylelint": "^18.2.0",
+    "stylelint-config-standard": "^41.1.0"
   },
   "engines": {
-    "node": ">=22"
+    "node": ">=22.22.2"
+  },
+  "overrides": {
+    "glob": "^14.0.9"
   }
 }

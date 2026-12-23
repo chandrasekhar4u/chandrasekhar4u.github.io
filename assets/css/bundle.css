@@ -429,6 +429,17 @@ button:focus-visible,
   color: #94A3B8; /* ≥5:1 on the sidebar gradient (was #475569, ~2.5:1) */
 }
 
+/* Real <h2> inside the <summary> (HTML allows one heading there): it takes the
+   summary's small-caps label styling instead of the default h2 size. */
+.sidebar-wrapper .container-block-title .sidebar-heading {
+  display: inline;
+  margin: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  color: inherit;
+}
+
 /* ── Contact List ── */
 .sidebar-wrapper .contact-list {
   margin-bottom: 0;
